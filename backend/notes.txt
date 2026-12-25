@@ -1,0 +1,80 @@
+user prompt: what is artificial intelligence ?
+
+
+user prompt -> tokens -> token IDs -> embedding vector -> positional encoding -> attention mechanism -> logits -> probabilities (soft max) -> next token based on greedy decoding
+
+encoder: user prompt (query) => contextualized representation (numerical vector - hidden state)
+decoder: contextualized representation => output sentence (generated answer)
+
+
+pre tokenized model (BERT / GPT / T5 models .....)
+own corpus  (corpus.txt)
+
+attention mask
+
+1 means actual token, we have to consider this during attention
+0 means padding position [PAD], ignore it during attention.
+
+
+UNK - unknown token
+CLS - at start of the sentence (classification)
+SEP - separator
+
+
+from 3:40PM onwards
+
+loss
+error
+
+X (final matrix) = E (embedding matrix) + P (positional Encoding)
+
+by default, 768 is the dimenstation
+
+PE(pos,2i)
+
+PE(pos,2i+1)
+
+i means dimension pair,  0 and 1
+
+Q = XWq
+K = XWk
+V = XWv
+
+demo 19
+
+input -> Add Position -> normalize -> make QKV -> Split into heads -> Separate QKV -< Ready for Attention Calculation
+
+Scores = QKT/sqrt(dk)
+
+A = softmax(scores+mask)
+
+
+Encoder only
+decorder only
+Encoder-decorder
+
+Encoder only
+
+example: BERT
+
+a token can attend to valid tokens on both left and right sides, special tokens [CLS] and [SEP]
+
+Decorer only
+
+example: GPT-2
+
+It uses casual masking, each token can attend to previous tokens and itself. It can't attend future tokens
+
+Encoder and Decoder:
+
+example: T5
+
+1. Encoder self-attention: Encoder tokens attend to other valid encoder tokens.
+2. Decoder self-attention: Decoder tokens attend to previous decoder tokens and themselves.
+3. Cross-attention: Decoder queries attend to the encoder's output representations.
+
+</s> EOS (end of the sequence)
+
+logits
+
+Z = hWout + b
