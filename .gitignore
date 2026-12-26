@@ -4,6 +4,8 @@ darkweb/
 *.py[cod]
 *.class
 .env
+chroma_db/
+backend/ragdocuments/*Student*.csv
 .vscode/
 .idea/
 *.log
